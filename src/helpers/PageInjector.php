@@ -1,6 +1,6 @@
 <?php
 
-namespace reusser\cookieconsent\helpers;
+namespace reusser\honestconsent\helpers;
 
 /**
  * Splices markup into a rendered page. The consent defaults must run before any

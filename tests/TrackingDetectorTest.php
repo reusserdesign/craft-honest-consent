@@ -1,9 +1,9 @@
 <?php
 
-namespace reusser\cookieconsent\tests;
+namespace reusser\honestconsent\tests;
 
 use PHPUnit\Framework\TestCase;
-use reusser\cookieconsent\helpers\TrackingDetector;
+use reusser\honestconsent\helpers\TrackingDetector;
 
 class TrackingDetectorTest extends TestCase
 {

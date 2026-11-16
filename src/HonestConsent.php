@@ -1,21 +1,21 @@
 <?php
 
-namespace reusser\cookieconsent;
+namespace reusser\honestconsent;
 
 use Craft;
 use craft\base\Model;
 use craft\base\Plugin;
 use craft\events\TemplateEvent;
 use craft\web\View;
-use reusser\cookieconsent\helpers\PageInjector;
-use reusser\cookieconsent\helpers\TrackingDetector;
-use reusser\cookieconsent\models\Settings;
+use reusser\honestconsent\helpers\PageInjector;
+use reusser\honestconsent\helpers\TrackingDetector;
+use reusser\honestconsent\models\Settings;
 use yii\base\Event;
 
 /**
  * @method Settings getSettings()
  */
-class CookieConsent extends Plugin
+class HonestConsent extends Plugin
 {
     public bool $hasCpSettings = true;
 
@@ -43,7 +43,7 @@ class CookieConsent extends Plugin
 
     protected function settingsHtml(): ?string
     {
-        return Craft::$app->getView()->renderTemplate('cookie-consent/_settings/index', [
+        return Craft::$app->getView()->renderTemplate('honest-consent/_settings/index', [
             'settings' => $this->getSettings(),
             'defaults' => Settings::DEFAULT_COPY,
             'seomatic' => $this->seomaticInstalled(),
@@ -141,7 +141,7 @@ class CookieConsent extends Plugin
         $override = '_cookie-consent/banner';
         $html = $view->doesTemplateExist($override, View::TEMPLATE_MODE_SITE)
             ? $view->renderTemplate($override, $vars, View::TEMPLATE_MODE_SITE)
-            : $view->renderTemplate('cookie-consent/_banner', $vars, View::TEMPLATE_MODE_CP);
+            : $view->renderTemplate('honest-consent/_banner', $vars, View::TEMPLATE_MODE_CP);
 
         return $html . '<script>' . file_get_contents(__DIR__ . '/web/banner.js') . '</script>';
     }

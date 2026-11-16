@@ -1,9 +1,9 @@
 <?php
 
-namespace reusser\cookieconsent\tests;
+namespace reusser\honestconsent\tests;
 
 use PHPUnit\Framework\TestCase;
-use reusser\cookieconsent\helpers\PageInjector;
+use reusser\honestconsent\helpers\PageInjector;
 
 class PageInjectorTest extends TestCase
 {

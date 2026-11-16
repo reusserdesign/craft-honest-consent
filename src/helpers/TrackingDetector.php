@@ -1,6 +1,6 @@
 <?php
 
-namespace reusser\cookieconsent\helpers;
+namespace reusser\honestconsent\helpers;
 
 /**
  * Decides whether the banner has anything to control. No tracking → no banner,
@@ -9,7 +9,7 @@ namespace reusser\cookieconsent\helpers;
 final class TrackingDetector
 {
     /**
-     * @param bool|null $override config/cookie-consent.php `enabled` (null = auto)
+     * @param bool|null $override config/honest-consent.php `enabled` (null = auto)
      * @param string[]|null $seomaticScripts handles of SEOmatic scripts that will render, or null if SEOmatic isn't installed
      */
     public static function isActive(?bool $override, ?array $seomaticScripts, string $gtmId, string $ga4Id): bool

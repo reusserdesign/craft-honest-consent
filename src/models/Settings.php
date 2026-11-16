@@ -1,12 +1,12 @@
 <?php
 
-namespace reusser\cookieconsent\models;
+namespace reusser\honestconsent\models;
 
 use craft\base\Model;
 
 class Settings extends Model
 {
-    /** Force the banner on/off regardless of detection. Null = auto. Set in config/cookie-consent.php. */
+    /** Force the banner on/off regardless of detection. Null = auto. Set in config/honest-consent.php. */
     public ?bool $enabled = null;
 
     /** Output the bundled CSS. Turn off to style the banner entirely from the site's own CSS. */

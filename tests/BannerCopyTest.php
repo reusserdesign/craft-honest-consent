@@ -1,9 +1,9 @@
 <?php
 
-namespace reusser\cookieconsent\tests;
+namespace reusser\honestconsent\tests;
 
 use PHPUnit\Framework\TestCase;
-use reusser\cookieconsent\models\Settings;
+use reusser\honestconsent\models\Settings;
 
 class BannerCopyTest extends TestCase
 {

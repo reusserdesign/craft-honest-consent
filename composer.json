@@ -1,6 +1,6 @@
 {
-  "name": "reusser/craft-cookie-consent",
-  "description": "Cookie consent banner for Craft CMS that only appears when tracking is installed.",
+  "name": "reusser/craft-honest-consent",
+  "description": "A cookie consent banner for Craft CMS that only shows up when your site actually tracks visitors.",
   "type": "craft-plugin",
   "license": "proprietary",
   "require": {
@@ -11,18 +11,26 @@
     "phpunit/phpunit": "^11.0 || ^12.0"
   },
   "autoload": {
-    "psr-4": { "reusser\\cookieconsent\\": "src/" }
+    "psr-4": {
+      "reusser\\honestconsent\\": "src/"
+    }
   },
   "autoload-dev": {
-    "psr-4": { "reusser\\cookieconsent\\tests\\": "tests/" }
+    "psr-4": {
+      "reusser\\honestconsent\\tests\\": "tests/"
+    }
   },
   "extra": {
-    "handle": "cookie-consent",
-    "name": "Cookie Consent",
+    "handle": "honest-consent",
+    "name": "Honest Consent",
     "developer": "Reusser",
-    "class": "reusser\\cookieconsent\\CookieConsent"
+    "class": "reusser\\honestconsent\\HonestConsent",
+    "description": "A cookie consent banner for Craft CMS that only shows up when your site actually tracks visitors."
   },
   "config": {
-    "allow-plugins": { "craftcms/plugin-installer": true, "yiisoft/yii2-composer": true }
+    "allow-plugins": {
+      "craftcms/plugin-installer": true,
+      "yiisoft/yii2-composer": true
+    }
   }
 }
