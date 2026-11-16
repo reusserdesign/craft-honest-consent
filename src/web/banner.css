@@ -1,0 +1,35 @@
+/* Set any --cc-* var on :root or #cookie-consent in the site's CSS, e.g. :root { --cc-accent: #0a5; } */
+#cookie-consent {
+
+  position: fixed;
+  inset: auto 1rem 1rem;
+  z-index: var(--cc-z, 90);
+  max-width: var(--cc-max-width, 42rem);
+  margin-inline: auto;
+  padding: 1.25rem 1.5rem;
+  background: var(--cc-bg, #fff);
+  color: var(--cc-text, #1a1a1a);
+  font-family: var(--cc-font, inherit);
+  border-radius: var(--cc-radius, 0);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+}
+#cookie-consent .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#cookie-consent[hidden],
+html[data-consent='set'] #cookie-consent { display: none; }
+.cc-heading { margin: 0 0 0.25rem; font: 600 1.125rem/1.3 var(--cc-heading-font, inherit); }
+.cc-body { margin: 0 0 1rem; font-size: 0.875rem; line-height: 1.6; }
+.cc-body a { color: inherit; text-decoration: underline; }
+.cc-categories { margin: 0 0 1rem; padding: 0; border: 0; font-size: 0.875rem; }
+.cc-categories label { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.4rem; }
+.cc-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.cc-btn {
+  padding: 0.5rem 1rem;
+  font: 600 0.875rem/1.2 var(--cc-font, inherit);
+  border: 2px solid var(--cc-accent, #1a1a1a);
+  border-radius: var(--cc-radius, 0);
+  background: transparent;
+  color: var(--cc-accent, #1a1a1a);
+  cursor: pointer;
+}
+.cc-btn--primary { background: var(--cc-accent, #1a1a1a); color: var(--cc-accent-text, #fff); }
+.cc-btn:focus-visible { outline: 2px solid var(--cc-accent, #1a1a1a); outline-offset: 2px; }

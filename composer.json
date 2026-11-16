@@ -1,0 +1,28 @@
+{
+  "name": "reusser/craft-cookie-consent",
+  "description": "Cookie consent banner for Craft CMS that only appears when tracking is installed.",
+  "type": "craft-plugin",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.2",
+    "craftcms/cms": "^5.0.0"
+  },
+  "require-dev": {
+    "phpunit/phpunit": "^11.0 || ^12.0"
+  },
+  "autoload": {
+    "psr-4": { "reusser\\cookieconsent\\": "src/" }
+  },
+  "autoload-dev": {
+    "psr-4": { "reusser\\cookieconsent\\tests\\": "tests/" }
+  },
+  "extra": {
+    "handle": "cookie-consent",
+    "name": "Cookie Consent",
+    "developer": "Reusser",
+    "class": "reusser\\cookieconsent\\CookieConsent"
+  },
+  "config": {
+    "allow-plugins": { "craftcms/plugin-installer": true, "yiisoft/yii2-composer": true }
+  }
+}

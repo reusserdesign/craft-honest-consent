@@ -1,0 +1,35 @@
+{% import '_includes/forms' as forms %}
+
+<p>The banner only appears when tracking is installed: an enabled SEOmatic tracking script
+  (GTM, GA, Meta Pixel…), or, without SEOmatic, a tag ID below. No tracking → no banner,
+  so visitors aren't offered choices that change nothing.
+  Currently: <strong>{{ trackingActive ? 'tracking detected — banner shown' : 'no tracking — banner hidden' }}</strong>
+  {% if overridden %}(forced by <code>config/cookie-consent.php</code>){% endif %}.</p>
+
+{{ forms.lightswitchField({
+  label: 'Include default styles',
+  instructions: 'Turn off to style the banner entirely from your own CSS. With it on, override `--cc-*` custom properties (`--cc-accent`, `--cc-bg`, `--cc-text`, `--cc-radius`, `--cc-font`…).',
+  name: 'includeCss',
+  on: settings.includeCss,
+}) }}
+
+{% if not seomatic %}
+  {{ forms.textField({ label: 'GTM container ID', instructions: 'Only used when SEOmatic is not installed. The plugin loads the tag.', name: 'gtmId', value: settings.gtmId, placeholder: 'GTM-XXXXXXX' }) }}
+  {{ forms.textField({ label: 'GA4 measurement ID', instructions: 'Used only if no GTM ID is set.', name: 'ga4Id', value: settings.ga4Id, placeholder: 'G-XXXXXXXXXX' }) }}
+{% endif %}
+
+{% for site in craft.app.sites.allSites %}
+  <hr>
+  <h2>{{ site.name }} copy</h2>
+  <p class="light">Blank fields use the default shown as placeholder.</p>
+  {% set saved = settings.sites[site.handle] ?? {} %}
+  {% for key, default in defaults %}
+    {% set args = {
+      label: key|replace('/([A-Z])/', ' $1')|lower|capitalize,
+      name: 'sites[' ~ site.handle ~ '][' ~ key ~ ']',
+      value: saved[key] ?? '',
+      placeholder: default,
+    } %}
+    {{ key == 'body' ? forms.textareaField(args|merge({ rows: 3 })) : forms.textField(args) }}
+  {% endfor %}
+{% endfor %}

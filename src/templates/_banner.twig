@@ -1,0 +1,25 @@
+{#
+  Default banner. Override per site by creating templates/_cookie-consent/banner.twig.
+  Keep id="cookie-consent" and the data-cc-* attributes so the bundled JS still works.
+  Available: copy.heading, copy.body, copy.acceptLabel, copy.rejectLabel,
+  copy.customizeLabel, copy.saveLabel, copy.privacyLabel, copy.privacyUrl
+#}
+<section id="cookie-consent" role="region" aria-label="Cookie consent" tabindex="-1">
+  <p class="cc-heading">{{ copy.heading }}</p>
+  <p class="cc-body">
+    {{ copy.body }}
+    {% if copy.privacyUrl %}<a href="{{ copy.privacyUrl }}">{{ copy.privacyLabel }}</a>.{% endif %}
+  </p>
+  <fieldset class="cc-categories" data-cc-categories hidden>
+    <legend class="sr-only">Cookie categories</legend>
+    <label><input type="checkbox" checked disabled> Necessary (always on)</label>
+    <label><input type="checkbox" data-cc-category="analytics"> Analytics</label>
+    <label><input type="checkbox" data-cc-category="marketing"> Marketing</label>
+  </fieldset>
+  <div class="cc-actions">
+    <button type="button" class="cc-btn cc-btn--primary" data-cc-action="accept">{{ copy.acceptLabel }}</button>
+    <button type="button" class="cc-btn" data-cc-action="reject">{{ copy.rejectLabel }}</button>
+    <button type="button" class="cc-btn" data-cc-action="customize">{{ copy.customizeLabel }}</button>
+    <button type="button" class="cc-btn" data-cc-action="save" hidden>{{ copy.saveLabel }}</button>
+  </div>
+</section>
