@@ -32,19 +32,29 @@ final class PageInjector
      */
     private static function closingBodyOffset(string $html): int|false
     {
-        $offset = strlen($html);
+        // One forward pass, no copies: step over comments, remember the last
+        // </body> seen outside them.
+        $last = false;
+        $at = 0;
 
-        while (($close = strripos(substr($html, 0, $offset), '</body>')) !== false) {
-            $commentOpen = strrpos(substr($html, 0, $close), '<!--');
-            $commentClose = $commentOpen === false ? false : strpos($html, '-->', $commentOpen);
+        while (($close = stripos($html, '</body>', $at)) !== false) {
+            $commentOpen = strpos($html, '<!--', $at);
 
-            if ($commentOpen === false || ($commentClose !== false && $commentClose < $close)) {
-                return $close;
+            if ($commentOpen !== false && $commentOpen < $close) {
+                $commentClose = strpos($html, '-->', $commentOpen + 4);
+
+                if ($commentClose === false) {
+                    break;
+                }
+
+                $at = $commentClose + 3;
+                continue;
             }
 
-            $offset = $close;
+            $last = $close;
+            $at = $close + 7;
         }
 
-        return false;
+        return $last;
     }
 }
