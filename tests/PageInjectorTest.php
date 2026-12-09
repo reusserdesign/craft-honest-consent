@@ -37,4 +37,21 @@ class PageInjectorTest extends TestCase
         $this->assertSame(1, substr_count($out, 'B'));
         $this->assertStringContainsString('<body>B</body>', $out);
     }
+
+    public function testSkipsBodyCloseInsideAnIframeSrcdoc(): void
+    {
+        $html = '<html><head></head><body><iframe srcdoc="<!doctype html><html><body><p>reviews</p></body></html>"></iframe><footer>f</footer></body></html>';
+        $out = PageInjector::inject($html, 'H', 'B');
+
+        $this->assertStringEndsWith('<footer>f</footer>B</body></html>', $out);
+        $this->assertSame(1, substr_count($out, 'B'));
+    }
+
+    public function testSkipsBodyCloseInsideAScriptString(): void
+    {
+        $html = '<html><head></head><body><script>var t = "</body>";</script><p>x</p></body></html>';
+        $out = PageInjector::inject($html, 'H', 'B');
+
+        $this->assertStringEndsWith('<p>x</p>B</body></html>', $out);
+    }
 }
